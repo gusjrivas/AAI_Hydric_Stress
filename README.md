@@ -37,7 +37,7 @@ Para correr el frontend fuera de Docker: `cd frontend && npm ci && npm run dev`.
 - `data/`: conjuntos procesados de la memoria (NASA POWER La Plata 2024-2025 y Melchor Romero 2024, ESA CCI Soil Moisture y consolidado de Melchor Romero), cada uno con su archivo `_coverage.csv`, y `data/dictionaries/` con los diccionarios de datos.
 - `data/external/raw/`: respaldo de los CSV crudos de Pergamino y Balcarce (ERA5-Land horario y NASA POWER diario, 2015-2025), con tamaños y hashes SHA-256 en su `README.md`. El protocolo `controlled_daily_v4` los referencia fuera del repositorio; esta carpeta es una copia byte a byte.
 - `replay_packages/`: paquetes científicos autorizados de la reproducción histórica.
-- Memoria técnica: [`docs/memoria/TI_Rivas_Gustavo_V6.pdf`](docs/memoria/TI_Rivas_Gustavo_V6.pdf), versión final entregada, pendiente de aprobación de la cátedra. Índice de respaldo de sus cifras: [`docs/memoria/trazabilidad-cifras-memoria-v6.md`](docs/memoria/trazabilidad-cifras-memoria-v6.md).
+- Memoria técnica: [`docs/memoria/TI_Rivas_Gustavo_V8.pdf`](docs/memoria/TI_Rivas_Gustavo_V8.pdf), versión V8, aprobada por la cátedra. Índice de respaldo de sus cifras: [`docs/memoria/trazabilidad-cifras-memoria-v8.md`](docs/memoria/trazabilidad-cifras-memoria-v8.md).
 
 ## Estado del proyecto
 
@@ -52,7 +52,7 @@ Ver [`docs/seguimiento-tareas.md`](docs/seguimiento-tareas.md) para la auditorí
 | HU5 | `human-feedback` — retroalimentación humana y recalibración | ✅ Cerrada (revalidada con recalibración temporalmente controlada) |
 | HU6 | `architecture-integration` — integración de la arquitectura | ✅ Cerrada (revalidada sobre la integración end-to-end vigente) |
 | HU7 | `experiment-runner` — diseño y ejecución del plan experimental | ✅ Implementación y ejecución experimental completadas. La evidencia de `controlled_daily_v3` se preserva y la campaña externa `controlled_daily_v4_external_pergamino` ejecutó A, B, C y H. El cierre científico confirmatorio no se alcanzó: RB-05, `sc-06-scientific-synthesis`, `SC-GOV-025` y el gate `GF` permanecen en `FAIL` por una no conformidad de gobernanza documentada. |
-| HU8 | Análisis de resultados y contrastación de la hipótesis | 🟡 Análisis y discusión completados con limitaciones explícitas. Los resultados de `controlled_daily_v3` se preservan; B y C de `controlled_daily_v4_external_pergamino` se interpretan como evidencia retrospectiva exploratoria. No se declara validación agronómica ni cierre científico confirmatorio. La memoria técnica está en su versión final (V6) y espera la aprobación de la cátedra. |
+| HU8 | Análisis de resultados y contrastación de la hipótesis | ✅ Análisis y discusión completados con limitaciones explícitas. Los resultados de `controlled_daily_v3` se preservan; B y C de `controlled_daily_v4_external_pergamino` se interpretan como evidencia retrospectiva exploratoria. No se declara validación agronómica ni cierre científico confirmatorio. La memoria técnica (V8) fue aprobada por la cátedra. |
 
 Además de las HU del backlog de tesis, el repo incluye una interfaz de usuario (`backend/` + `frontend/`, ver sección siguiente) que expone HU5+HU6 y cierra el loop de recalibración manual disparada desde la UI (ver `docs/adr/0006-recalibracion-disparada-desde-la-ui.md`).
 
@@ -70,7 +70,7 @@ Además de las HU del backlog de tesis, el repo incluye una interfaz de usuario 
 - `frontend/`: aplicación React + TypeScript (Vite) que consume la API del productor (`/api/v2`), el pipeline plano y `/replay`. Menú de presentación de tres entradas (**Arquitectura**, **Caso de demostración** y **Resultados**); bajo «Más» quedan **Mi cultivo** (pantalla pensada para un productor, prototipo local) y **Herramientas técnicas** (recorrido datos → calidad → predicción → feedback → recalibración → linaje). El Laboratorio (datos sintéticos, sin validez de campo) se elige dentro de «Caso de demostración».
 - `openspec/specs/`: especificación viva de cada capacidad (requisitos, escenarios, verificación con datos externos de reanálisis y satelitales, limitaciones conocidas). `openspec/changes/`: historial de decisiones de diseño por *change*.
 - `docs/adr/`: decisiones de arquitectura (ADR-0001 a ADR-0013): stack del PoC, stack web, MLflow/MinIO, dockerización, recalibración desde la UI, ingesta de sensores, contratos temporales, selección de modelos y protocolo `controlled_daily_v4`, controlador de la demo y backend del productor.
-- `docs/memoria/`: memoria técnica (V6). `docs/research/`: protocolos y resultados experimentales. `docs/design/`: guías de la interfaz y de la demo.
+- `docs/memoria/`: memoria técnica (V8, aprobada). `docs/research/`: protocolos y resultados experimentales. `docs/design/`: guías de la interfaz y de la demo.
 
 ## Interfaz de usuario (alerting-ui)
 
