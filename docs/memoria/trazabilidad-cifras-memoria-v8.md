@@ -1,8 +1,8 @@
-# Trazabilidad de las cifras de la memoria V6
+# Trazabilidad de las cifras de la memoria V8
 
-Índice de respaldo entre las tablas y cifras de `TI_Rivas_Gustavo_V6.pdf` y los artefactos versionados en este repositorio. No introduce resultados nuevos, no modifica evidencia congelada y no amplía las conclusiones de la memoria. HU8 · capacidad `experiment-runner` · fase CRISP-DM Evaluation.
+Índice de respaldo entre las tablas y cifras de `TI_Rivas_Gustavo_V8.pdf` y los artefactos versionados en este repositorio. No introduce resultados nuevos, no modifica evidencia congelada y no amplía las conclusiones de la memoria. HU8 · capacidad `experiment-runner` · fase CRISP-DM Evaluation.
 
-Verificación: contraste de la memoria contra `main` (2026-11-07). Las cifras se compararon con las fuentes indicadas; las salidas crudas de las etapas A, B y C no se releyeron (ver sección 3).
+Versión V8, aprobada por la cátedra, que sustituye a V6. Verificación: contraste de la memoria V6 contra `main` (2026-11-07); el texto de V8 se comparó con el de V6 (2026-11-29) y no cambia cifras, tablas ni resultados, solo maquetación y bibliografía. Las cifras se compararon con las fuentes indicadas; las salidas crudas de las etapas A, B y C no se releyeron (ver sección 3).
 
 ## 1. Cifras de la memoria y su fuente versionada
 

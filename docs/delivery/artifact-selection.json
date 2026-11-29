@@ -108,7 +108,7 @@
       "exclude": [],
       "restore_to": "evidence/pergamino-ensemble-retrospective-2023-20260927T062026Z",
       "purpose": "Ejecución canónica del ensamble retrospectivo 2023 (metrics.json, predictions.csv, execution_manifest.json). Fuente de las tablas 4.4-4.7 y la figura 4.4; permite regenerar docs/research/tables/ensemble-retrospective-2023 con scripts/export_ensemble_retrospective_tables.py.",
-      "provenance": "docs/research/tables/ensemble-retrospective-2023/README.md; docs/memoria/trazabilidad-cifras-memoria-v6.md",
+      "provenance": "docs/research/tables/ensemble-retrospective-2023/README.md; docs/memoria/trazabilidad-cifras-memoria-v8.md",
       "required_files": [
         "metrics.json",
         "execution_manifest.json",
