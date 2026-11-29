@@ -38,6 +38,7 @@ Para correr el frontend fuera de Docker: `cd frontend && npm ci && npm run dev`.
 - `data/external/raw/`: respaldo de los CSV crudos de Pergamino y Balcarce (ERA5-Land horario y NASA POWER diario, 2015-2025), con tamaños y hashes SHA-256 en su `README.md`. El protocolo `controlled_daily_v4` los referencia fuera del repositorio; esta carpeta es una copia byte a byte.
 - `replay_packages/`: paquetes científicos autorizados de la reproducción histórica.
 - Memoria técnica: [`docs/memoria/TI_Rivas_Gustavo_V8.pdf`](docs/memoria/TI_Rivas_Gustavo_V8.pdf), versión V8, aprobada por la cátedra. Índice de respaldo de sus cifras: [`docs/memoria/trazabilidad-cifras-memoria-v8.md`](docs/memoria/trazabilidad-cifras-memoria-v8.md).
+- Presentación de la defensa: [`docs/defensa/Defensa_TI_Rivas_Gustavo_V1.pdf`](docs/defensa/Defensa_TI_Rivas_Gustavo_V1.pdf).
 
 ## Estado del proyecto
 
@@ -70,7 +71,7 @@ Además de las HU del backlog de tesis, el repo incluye una interfaz de usuario 
 - `frontend/`: aplicación React + TypeScript (Vite) que consume la API del productor (`/api/v2`), el pipeline plano y `/replay`. Menú de presentación de tres entradas (**Arquitectura**, **Caso de demostración** y **Resultados**); bajo «Más» quedan **Mi cultivo** (pantalla pensada para un productor, prototipo local) y **Herramientas técnicas** (recorrido datos → calidad → predicción → feedback → recalibración → linaje). El Laboratorio (datos sintéticos, sin validez de campo) se elige dentro de «Caso de demostración».
 - `openspec/specs/`: especificación viva de cada capacidad (requisitos, escenarios, verificación con datos externos de reanálisis y satelitales, limitaciones conocidas). `openspec/changes/`: historial de decisiones de diseño por *change*.
 - `docs/adr/`: decisiones de arquitectura (ADR-0001 a ADR-0013): stack del PoC, stack web, MLflow/MinIO, dockerización, recalibración desde la UI, ingesta de sensores, contratos temporales, selección de modelos y protocolo `controlled_daily_v4`, controlador de la demo y backend del productor.
-- `docs/memoria/`: memoria técnica (V8, aprobada). `docs/research/`: protocolos y resultados experimentales. `docs/design/`: guías de la interfaz y de la demo.
+- `docs/memoria/`: memoria técnica (V8, aprobada). `docs/defensa/`: presentación de la defensa (PDF). `docs/research/`: protocolos y resultados experimentales. `docs/design/`: guías de la interfaz y de la demo.
 
 ## Interfaz de usuario (alerting-ui)
 
