@@ -1,12 +1,12 @@
 {
     "schema_version": 2,
-    "commit": "bc7042bef068f79c70463125eaaf3065f0c9fcf1",
-    "indexed_at": "2026-09-27T02:14:51Z",
-    "project": "C-Repo-AAI_Hydric_Stress",
-    "nodes": 12900,
-    "edges": 35013,
-    "original_size": 40435712,
-    "compressed_size": 5198977,
-    "compression_level": 9,
+    "commit": "cc47b595fecd1b5747c22d484b36f16a40357c90",
+    "indexed_at": "2026-11-11T02:10:31Z",
+    "project": "AAI_Hydric_Stress_Defense_Audit_20261110",
+    "nodes": 12071,
+    "edges": 33755,
+    "original_size": 44892160,
+    "compressed_size": 6959561,
+    "compression_level": 3,
     "reconcile_basis": "git-clean-head"
 }
