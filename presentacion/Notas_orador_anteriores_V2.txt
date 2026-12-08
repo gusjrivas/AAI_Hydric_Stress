@@ -1,0 +1,167 @@
+=== Diapositiva 1 ===
+[30 s]
+Buenos días a todos. Se agradece al jurado y al director, Camilo Argoty, el tiempo dedicado a este trabajo.
+En los próximos 25 minutos se presenta cómo se intentó anticipar el estrés hídrico en cultivos de hortalizas con una arquitectura de inteligencia artificial, qué se construyó y, sobre todo, qué se pudo y qué no se pudo demostrar. El recorrido es este: primero el problema y la hipótesis, después la solución implementada, luego los ensayos y por último las conclusiones. 
+
+=== Diapositiva 2 ===
+[1 min]
+El problema empieza en el campo. Una planta sufre estrés hídrico cuando no recibe el agua que necesita. Hoy, en gran parte de la horticultura, el productor decide cuándo regar mirando el cultivo y apoyándose en su experiencia.
+La agricultura digital sumó sensores, estaciones meteorológicas y satélites, y podría pensarse que con eso alcanza. Pero tener mediciones no es lo mismo que tener información útil. Esa es la idea de las dos series de la imagen: la serie ideal está completa, limpia y es larga. La serie real tiene huecos, ruido, valores raros y, en explotaciones chicas y medianas, muy pocos años de historia y casi ninguna etiqueta.
+Entrenar un modelo con la serie real es mucho más difícil que con la ideal, y esa distancia entre ambas es el punto de partida de la tesis. 
+
+=== Diapositiva 3 ===
+[1 min]
+Antes de construir se revisó lo que ya se había hecho. Se encontraron cuatro familias de trabajo, y cada una resuelve una parte del problema.
+En modelado predictivo hay revisiones de variables y técnicas, y estimaciones de humedad del suelo a escala regional, pero ninguna orientada a dar alertas en una unidad hortícola. En detección de anomalías, DeepQC y los métodos autosupervisados cuidan la calidad de los datos, pero no los conectan con la predicción. Con datos sintéticos, las revisiones agrícolas no se enfocan en series temporales cortas de estrés hídrico. Y con retroalimentación humana, HILAD propone un ciclo entre persona y modelo, pero fuera de la agricultura.
+Hay además un aprendizaje común: ninguna familia de algoritmos sirve para todo. La elección depende de cuántos datos hay, de su estructura en el tiempo, de la calidad de las etiquetas y de qué se quiere predecir. Eso lleva a lo que muestra la barra de abajo: en el corpus relevado, ningún antecedente integró los cuatro componentes. 
+
+=== Diapositiva 4 ===
+[1 min]
+Esta slide junta las cuatro familias en una sola imagen para ver dónde está el hueco. Cada una se estudió por separado o en combinaciones parciales. Lo que no se encontró fue un enfoque, aplicado a hortalizas de pequeña y mediana escala, que las integre en una misma arquitectura y que permita medir qué aporta cada pieza y qué aportan todas juntas. Esa es la vacancia.
+De ahí surge la hipótesis, que es lo que se pone a prueba: combinar datos sintéticos, detección de anomalías, modelado predictivo y retroalimentación humana puede mejorar la detección temprana frente a configuraciones de referencia, sobre todo cuando hay pocos datos, ruido y variabilidad.
+Se formuló de manera que pudiera resultar refutada. Ese punto va a ser importante al final. 
+
+=== Diapositiva 5 ===
+[1 min]
+El objetivo general fue diseñar, implementar y evaluar una arquitectura que anticipe cuándo la humedad del suelo va a estar baja, como apoyo a la decisión de riego. Apoyo, no reemplazo: la decisión sigue siendo de la persona.
+Eso se tradujo en cuatro objetivos específicos. Primero, preparar las series de tiempo cuidando la calidad y el orden temporal. Segundo, estimar la probabilidad de baja humedad a tres días. Tercero, comparar qué ocurre con y sin datos sintéticos y anomalías cuando hay escasez de datos y ruido. Y cuarto, integrar las alertas, la revisión humana y el registro de las correcciones, todo con trazabilidad.
+El alcance es un prototipo funcional evaluado con series públicas. Quedan afuera los sensores físicos, el control automático del riego y la validación agronómica en campo. Se aclara ahora para que no se espere de este trabajo algo que no prometió. 
+
+=== Diapositiva 6 ===
+[1 min]
+Pasamos al enfoque metodológico. El esquema de arriba resume el recorrido: las fuentes y sensores son el insumo, los mecanismos de inteligencia artificial son la contribución central y la salida es una alerta trazable. Por eso el trabajo se concentra en lo que ocurre entre los datos y la alerta, y no en armar una red de sensores.
+Es una investigación aplicada y cuantitativa, y se adaptó CRISP-DM como marco de proceso. Se avanzó de forma incremental y modular, una pieza por vez.
+Hay dos decisiones para destacar. La primera es la unidad de evidencia: cada resultado sale de una ejecución que se puede reconstruir, con sus datos, reglas de preparación, semillas, predicciones y métricas. La segunda es que se mantuvieron dos líneas base, una científica, que guarda los resultados con los que se contrasta la hipótesis, y una técnica, que permitió seguir mejorando la infraestructura sin tocarlos.
+Y una distinción que se repite: una cosa es que el prototipo funcione y otra que sus alertas sean mejores. 
+
+=== Diapositiva 7 ===
+[1 min 15 s]
+Acá se define exactamente qué se predice. En la línea de tiempo se ve que, en el día t, el modelo solo puede usar información de ese día hacia atrás. Lo posterior a t no se usa nunca. Con eso se estima la probabilidad de que tres días después, en t más 3, la humedad esté por debajo del percentil 20 del entrenamiento.
+Hay dos umbrales que conviene no confundir. El percentil 20 define qué es un caso positivo, es decir, humedad baja. El 0,5 es otra cosa: es el punto donde se convierte una probabilidad en una clase, alerta o no alerta. La salida es una alerta probabilística, no un diagnóstico de la planta ni una receta de riego.
+Se trabajó con dos localidades. En Melchor Romero, la humedad proviene de ESA CCI y el clima de NASA POWER. En Pergamino, la humedad proviene de ERA5-Land, también con NASA POWER. En ambos casos son estimaciones de satélite y reanálisis, no sensores instalados en el lugar, y esa es una limitación que se retoma al cierre. 
+
+=== Diapositiva 8 ===
+[1 min]
+Antes de modelar hay que preparar los datos, y acá la prioridad fue evitar que el modelo vea el futuro sin querer.
+Con las fuentes se armó una grilla diaria por localización. A partir de humedad del suelo, humedad relativa y radiación solar se construyeron retardos de 1, 2 y 3 días y promedios móviles de 3 y 7 días, calculados siempre solo con el pasado.
+Para la robustez se utilizó Isolation Forest, que detecta anomalías sin necesitar etiquetas. Un valor marcado como anómalo no se toma automáticamente como error, porque puede ser un evento real. Los datos sintéticos se generan solo a partir del entrenamiento, y no entran ni en la validación ni en la evaluación.
+Las reglas de cuidado son estas: los huecos de las entradas se completan solo hacia adelante, la variable objetivo no se imputa nunca, y el percentil y los parámetros se calculan solo con el entrenamiento. 
+
+=== Diapositiva 9 ===
+[1 min 15 s]
+Esta slide se lee de izquierda a derecha como un motor, una decisión y un juez.
+El motor son los modelos. Se utilizó un Random Forest como predictor común para comparar configuraciones, y se sumaron como candidatos la regresión logística, un Hist Gradient Boosting y un ensamble por votación suave. La decisión es el umbral de 0,5 ya visto. Y el juez es la métrica.
+La métrica principal es el MCC, el coeficiente de correlación de Matthews, porque tiene en cuenta aciertos y errores de las dos clases a la vez, y no se infla cuando una clase es mucho más frecuente. Se complementa con precisión, exhaustividad, F1 y otras.
+Como referencia se usó la persistencia, que consiste en suponer que mañana será como hoy. Si el modelo no le gana a eso, aporta poco.
+Las configuraciones comparadas son la base, con sintéticos, con anomalías, con ambos, con escasez de datos, distribuida o reciente, y con ruido. Cada una se repite con cinco semillas y se reportan la media y la dispersión. 
+
+=== Diapositiva 10 ===
+[50 s]
+Con esta slide empieza la parte de diseño e implementación. La arquitectura tiene tres partes, que se ven de izquierda a derecha.
+La primera es la interfaz web, hecha con React y TypeScript, donde se consultan las observaciones y se revisan las alertas. La segunda es el servicio de aplicación, con FastAPI, que reúne en una misma aplicación los módulos de ingesta, calidad, predicción y retroalimentación humana. La tercera es el almacenamiento: las observaciones y las revisiones van a archivos locales, y MLflow lleva el registro de modelos, con PostgreSQL para la información descriptiva y MinIO para los archivos.
+Todo corre con Docker Compose. Es un entorno pensado para una demostración local, no para producción. 
+
+=== Diapositiva 11 ===
+[50 s]
+Esta slide responde una pregunta concreta: si el modelo se actualiza, ¿cómo se sabe con qué versión se emitió cada alerta y con qué datos se actualizó?
+Para eso cada pieza guarda lo suyo. MLflow registra las versiones del modelo, PostgreSQL la información descriptiva, MinIO los archivos de los modelos, y las series y las revisiones humanas quedan en archivos Parquet. De cada actualización se conserva la versión de origen, la resultante y las revisiones aplicadas. A eso se lo llama linaje.
+Los datos de una recalibración se identifican con una huella calculada a partir del contenido. Y las alertas ya emitidas siguen ligadas a la versión V1 con la que se generaron, aunque exista una V2.
+Cabe destacar lo que dice la barra de abajo: el linaje documenta que la actualización ocurrió, no demuestra que el modelo haya mejorado. 
+
+=== Diapositiva 12 ===
+[50 s]
+Acá se ve qué ocurre cuando se pide un pronóstico. El flujo hace dos preguntas antes de predecir.
+La primera: ¿hay historial suficiente? La segunda: ¿las observaciones preparadas respetan lo que el modelo espera recibir? A eso se lo llama contrato de uso. Si las dos respuestas son sí, se hace la inferencia con el predictor activo y se emite una alerta trazable, con la probabilidad, la fecha y el modelo que la generó.
+Si alguna respuesta es no, no se emite alerta: se devuelve un error que informa la causa y se bloquea la inferencia.
+La idea de fondo está en la frase de abajo. Una alerta negativa es una clasificación del modelo. Un error de procesamiento es otra cosa, y no significa que no haya riesgo. El sistema se diseñó para no confundir ambas situaciones. 
+
+=== Diapositiva 13 ===
+[55 s]
+Para poder demostrar el sistema sin sensores en vivo se armó una reproducción histórica con un reloj simulado. Se apoya en una ejecución experimental ya registrada de Melchor Romero, a tres días.
+La regla es simple y se ve en las tres columnas. Antes de la fecha de origen, la predicción no está disponible. Desde el origen, se muestra la clase predicha. Y cuando el reloj llega a la fecha objetivo, recién ahí se revela lo que realmente ocurrió, si está registrado. Mover el reloj no reentrena ni vuelve a correr el modelo: la predicción archivada queda fija.
+A la derecha está la procedencia de cada fecha, que puede ser medida, imputada, sin dato en la fuente o no determinada. Una aclaración: medida significa valor original de la fuente, no necesariamente una lectura directa de un sensor. 
+
+=== Diapositiva 14 ===
+[55 s]
+Esta slide muestra cómo se guarda la retroalimentación y está dividida en dos mitades, que conviene no mezclar.
+Arriba, la reproducción histórica, que es demostrativa. Hay una predicción archivada. Cuando está disponible la observación real, registrada y con procedencia, se puede hacer una revisión. Esa revisión queda separada, vinculada a la predicción y sin modificar ningún modelo. Si el dato de la fecha objetivo falta, está imputado o no tiene procedencia verificada, la revisión se bloquea. Llegar a la fecha es necesario, pero no alcanza.
+Abajo, la aplicación base, que es donde ocurre la recalibración. Cuando se rechaza una alerta y se corrige su etiqueta, una operación explícita ajusta una copia del modelo y crea una nueva versión, vinculada con la anterior y con los datos usados.
+Las revisiones de la reproducción histórica no alimentan esa recalibración, y no hay aprendizaje continuo autónomo. 
+
+=== Diapositiva 15 ===
+[55 s]
+Acá está el ensamble tal como funciona en la aplicación. Son tres familias de modelos: regresión logística, Random Forest e Hist Gradient Boosting. Cada una tiene su calibrador, que ajusta la salida para que se comporte como una probabilidad.
+Las tres probabilidades se promedian, cada una con peso de un tercio, y si el promedio llega a 0,5 o más se emite la alerta. Como el promedio depende de cuánto vale cada salida, y no solo de cuántos modelos votan sí, dos votos positivos no garantizan una alerta: importa la magnitud.
+Si falta un componente, o es incompatible, ese horizonte se informa como no disponible en lugar de inventar una respuesta. Para Pergamino se prepararon 9 modelos y 9 calibradores, que cubren los horizontes de uno, dos y tres días. 
+
+=== Diapositiva 16 ===
+[1 min]
+Con esto empieza la parte de ensayos. La evaluación se organizó en cuatro preguntas, una por estudio.
+En Melchor Romero se pregunta qué efecto tienen los sintéticos, las anomalías, la escasez de datos y el ruido. En Pergamino, cómo se comporta el modelo en períodos posteriores a los usados para desarrollarlo. Con el ensamble, si combinar modelos y ampliar el horizonte de uno a tres días ayuda. Y con la retroalimentación, qué efecto tienen las correcciones y si se conservan de forma trazable.
+Las reglas son las mismas en todos los estudios, y están en las tres cajas de abajo: positivo es humedad menor al percentil 20 del entrenamiento, la métrica principal es el MCC y la referencia es la persistencia.
+Además se hizo una prueba de funcionamiento integrado con quince pronósticos de Pergamino. Esa prueba verifica que el sistema anda, pero no mide desempeño predictivo. 
+
+=== Diapositiva 17 ===
+[1 min 30 s]
+Primer resultado: Melchor Romero, año 2024. Para comparar las ocho configuraciones en igualdad de condiciones se usaron los 67 casos que todas podían evaluar, con cinco semillas. En el gráfico se muestran seis de las ocho.
+Lo primero que se observa es que los sintéticos y las anomalías no mejoran de forma pareja. La base da un MCC de aproximadamente cero. Con sintéticos el MCC sube un poco, pero baja el F1 y los resultados varían más entre semillas. Con anomalías queda igual de plano, y con ambos componentes juntos da peor que la base, alrededor de menos 0,07.
+Lo más llamativo está en la caja de abajo. Con la misma cantidad de ejemplos, usar los más recientes dio un MCC de 0,142, y repartirlos a lo largo del tiempo dio menos 0,038. Dicho de otra forma, importa cuándo son los datos, no solo cuántos. Pero no se interpreta como una regla general: es un único corte de 67 casos y sin intervalo de confianza.
+Las dos configuraciones con ruido, que no están en el gráfico, quedaron en torno a cero, igual que la persistencia, y cerca de una cuarta parte de los días de esta localidad tuvo que completarse. Todo con Random Forest a tres días. 
+
+=== Diapositiva 18 ===
+[1 min 30 s]
+Segundo estudio: Pergamino, planteado como un examen sobre períodos que el modelo no vio. Se desarrolló con datos de 2015 a 2022 y se compararon cuatro familias de modelos. Ninguna superó a las otras de forma estable con un margen de 0,05 fijado de antemano, de modo que se desempató por simplicidad y se eligió la regresión logística.
+La línea de tiempo muestra cómo se evaluó: ajuste hasta 2022 y examen sobre 2023, y después ajuste hasta 2023 y examen sobre 2024 y 2025.
+El resultado principal es el de 2024 y 2025, a tres días, con 728 casos. La regresión logística dio un MCC de 0,66 frente a 0,57 de la persistencia, y el intervalo de la diferencia no incluye el cero. Detectó 114 de los 128 casos positivos, contra 83 de la persistencia. El costo es que tuvo 75 falsas alertas contra 45. En 2023 la diferencia fue de 0,09 y ahí el intervalo sí incluye el cero.
+Entonces: más detección con más falsas alertas. No se asignó un costo agronómico a cada tipo de error, por lo que no puede afirmarse si el intercambio conviene. Y es un resultado retrospectivo y exploratorio: algunos controles metodológicos se formalizaron después de ejecutar los experimentos. 
+
+=== Diapositiva 19 ===
+[1 min 30 s]
+Tercer estudio: el ensamble y el horizonte. Se evaluó en Pergamino sobre 2023, con una preparación distinta de la anterior, por lo que no es una repetición del estudio previo.
+El gráfico muestra el MCC a uno, dos y tres días. El ensamble queda por encima de la persistencia en los tres horizontes, pero no alcanza el mayor MCC en ninguno: a un día gana Hist Gradient Boosting, y a dos y tres días, la regresión logística. Y los intervalos de la diferencia entre ensamble y persistencia incluyen el cero en los tres casos. Es decir, no puede afirmarse que el ensamble sea mejor.
+En la caja de la derecha está el tipo de error. A tres días, el ensamble omitió 7 casos positivos contra 31 de la persistencia, pero dio 52 falsas alertas contra 28. Otra vez: detecta más, avisa de más.
+Un último punto, sobre cómo leer las probabilidades. Hubo 31 salidas entre 0,9 y 1,0, con media de 0,915, pero la proporción de casos realmente positivos fue de 0,645. Por eso una salida alta no se puede presentar como porcentaje de riesgo: no está validada como tal. Y el año 2023 ya había intervenido en análisis anteriores, así que el resultado es exploratorio. 
+
+=== Diapositiva 20 ===
+[1 min 15 s]
+Cuarto estudio: la retroalimentación. La pregunta es simple: si las correcciones de una persona se usan para reajustar el modelo, ¿mejora?
+Se compararon con datos de Pergamino tres condiciones: el modelo sin nada nuevo, el modelo reajustado con datos nuevos sin correcciones, y el reajustado con los mismos datos y las correcciones. Se introdujeron errores controlados en el 10 % de las etiquetas, se usaron cinco semillas y se evaluaron 362 casos de 2022.
+El gráfico muestra la diferencia de MCC por semilla, con correcciones menos sin ellas. Tres semillas dieron diferencia positiva y dos negativa. No hay una mejora uniforme.
+También se hizo una prueba con una persona. Un operador revisó 20 registros, aceptó los 20, y no identificó ninguna de las 4 etiquetas invertidas a propósito. Lo que sí mostró es que una revisión se puede registrar y conservar junto a su predicción. No muestra que una persona detecte errores ni que el modelo mejore. Además, el operador estaba vinculado al desarrollo y tenía a la vista la observación posterior y el umbral. 
+
+=== Diapositiva 21 ===
+[1 min 15 s]
+Se vuelve a la hipótesis del principio. Esta slide ordena la evidencia en tres columnas.
+Lo que se logró: implementar una arquitectura trazable y factible técnicamente, con retroalimentación registrada de forma trazable. En el medio, resultados mixtos o condicionados: los sintéticos y las anomalías no mejoraron de forma pareja, y juntos quedaron por debajo de la base, y el ensamble no superó a las alternativas más simples. Y a la derecha, lo que no quedó respaldado: la hipótesis en su formulación general. No se pudo sostener que combinar los cuatro componentes mejore la detección temprana, y las correcciones no mostraron mejora uniforme.
+Es un resultado honesto y valioso: dejó contribuciones específicas, condiciones favorables y límites claros.
+Las limitaciones están abajo: satélite y reanálisis en lugar de sensores propios, un umbral relativo que no es un diagnóstico, en Melchor Romero cerca de un 25 % de entradas completadas, correcciones simuladas con un solo operador, y sin medir ahorro de agua ni rendimiento. 
+
+=== Diapositiva 22 ===
+[3 min 30 s, video narrado en vivo]
+Antes de reproducir el video: lo que se ve es la interfaz real funcionando, con datos históricos. Los modelos ya corrieron y sus resultados están guardados antes de empezar a navegar, de modo que al elegir una fecha el sistema recupera lo guardado y no vuelve a ejecutar nada.
+Narración sugerida sobre el video:
+Primero se ingresa al recorrido de Pergamino. Al elegir una fecha de emisión aparecen las predicciones del ensamble a uno, dos y tres días, con la decisión conjunta, las salidas de cada modelo y el grado de acuerdo entre ellos.
+Ahora se avanza el reloj simulado. La predicción no cambia. Cuando el reloj llega a la fecha objetivo, se habilita la observación real.
+Acá se registra una revisión. Queda guardada aparte, vinculada a la predicción original, y no modifica los modelos ni los calibradores.
+El recorrido de Melchor Romero usa el mismo conjunto de observaciones que la evaluación histórica, con predicciones preparadas para otra demostración.
+Por último, el laboratorio de sensores. Las observaciones son sintéticas y no hay sensor físico conectado. Una lectura fuera de rango puede abrir una incidencia de calidad, pero eso no es lo mismo que una alerta de baja humedad.
+Con esto concluye el capítulo de diseño e implementación y se pasa a los ensayos.
+PLAN B si el video no reproduce: contar el recorrido del ensamble apoyándose en la diapositiva 15. 
+
+=== Diapositiva 23 ===
+[1 min]
+Si hay que quedarse con tres ideas, son estas.
+Una: tener una arquitectura que funciona no es lo mismo que tener un modelo que predice mejor. Se construyó lo primero, y no se pudo demostrar lo segundo para la combinación completa.
+Dos: la distribución temporal de los datos importa. En Melchor Romero, una selección reciente resultó más favorable que una repartida de igual tamaño. Cada mecanismo debe evaluarse en condiciones concretas y no darse por bueno en general.
+Tres: en Pergamino, retrospectivamente, el modelo anticipó baja humedad mejor que la persistencia, pero con más falsas alertas, y sus salidas altas no son un riesgo validado.
+Todas las conclusiones valen para los datos y períodos estudiados, y no más allá. 
+
+=== Diapositiva 24 ===
+[1 min]
+Este trabajo es un punto de partida, y estas cinco líneas son lo que haría falta para volver a contrastar la hipótesis con más rigor.
+La más importante es una campaña independiente, con un protocolo fijado antes de mirar los resultados. También incorporar referencias agronómicas y especialistas, para saber si un umbral de humedad tiene sentido en el cultivo. Medir la disponibilidad real de los datos y sus errores de medición. Sumar participantes ajenos al desarrollo en el estudio de retroalimentación, para evitar el límite de un único operador. Calibrar y fijar umbrales con datos separados. Y, por último, una prueba prospectiva, que permitiría medir la demora de los datos, la estabilidad del servicio y si las alertas se usan de verdad.
+La intención es que esto continúe como una línea de investigación personal. 
+
+=== Diapositiva 25 ===
+[20 s]
+Con esto finaliza la exposición. Se agradece al director, a los jurados y a quienes siguieron la presentación. Quedan abiertas las preguntas del jurado. 
