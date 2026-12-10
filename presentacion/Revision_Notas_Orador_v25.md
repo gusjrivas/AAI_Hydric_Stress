@@ -28,12 +28,12 @@ Limitación de esta revisión: no se pudieron ver las imágenes de las diapositi
 
 ## Notas propuestas (v25)
 
-Los tiempos se recalcularon con el texto nuevo y suman 25:00 con el video en 3:30. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
+**Tiempos:** 25 min hablados (24 diapositivas, unos 146 palabras por minuto) más 3 min de video narrado en vivo (diapositiva 22), 28 min en total. Cumple el rango pedido (mínimo 27 min, máximo 30 min), con 2 min de margen hacia arriba por si se habla más lento. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
 
 
 ### Diapositiva 1 *
 
-[45 s. Énfasis alto]
+[50 s. Énfasis alto]
 
 Buenos días. Antes de comenzar, se agradece a los integrantes del jurado por su tiempo, al director, Camilo Argoty, por su acompañamiento durante el desarrollo de este trabajo y a todos los presentes.
 
@@ -43,7 +43,7 @@ El título ya señala los dos ejes de lo que sigue: detectar a tiempo el estrés
 
 ### Diapositiva 2 *
 
-[1 min 15 s. Énfasis alto]
+[1 min 25 s. Énfasis alto]
 
 Durante la cursada de Agricultura Digital se conocieron distintas problemáticas del sector agropecuario en las que la inteligencia artificial podía aportar herramientas para la toma de decisiones. Una de ellas, de particular interés, fue la gestión del riego en cultivos hortícolas.
 
@@ -53,7 +53,7 @@ Pero apareció un segundo problema, más interesante para la inteligencia artifi
 
 ### Diapositiva 3 *
 
-[1 min. Énfasis bajo]
+[1 min 10 s. Énfasis bajo]
 
 Con esa inquietud se revisó el estado del arte, que se organizó en cuatro componentes, los que muestra la diapositiva: el modelado predictivo, la detección de anomalías, los datos sintéticos y la retroalimentación humana. El modelado predictivo permite anticipar condiciones futuras a partir de información histórica. La detección de anomalías y los datos sintéticos son posibles respuestas a los problemas de calidad y de disponibilidad de los datos. Y la retroalimentación humana incorpora conocimiento adicional al proceso predictivo.
 
@@ -63,7 +63,7 @@ Y en el corpus relevado, no se identificó un antecedente que integrara los cuat
 
 ### Diapositiva 4 *
 
-[50 s. Énfasis alto]
+[55 s. Énfasis alto]
 
 Al analizar en conjunto los antecedentes, se observó que los cuatro componentes habían sido estudiados por separado o en combinaciones parciales. No se identificó un enfoque que los integrara para abordar conjuntamente el problema planteado. Esa es la vacancia.
 
@@ -73,7 +73,7 @@ La pregunta que orientó el trabajo fue si integrar los cuatro componentes realm
 
 ### Diapositiva 5 *
 
-[35 s. Énfasis alto]
+[40 s. Énfasis alto]
 
 Sobre la base de esa hipótesis se definió el objetivo general: diseñar, implementar y evaluar una arquitectura de inteligencia artificial que permita anticipar condiciones de baja humedad del suelo, como apoyo a la toma de decisiones.
 
@@ -83,7 +83,7 @@ El alcance es un prototipo funcional evaluado con series públicas. Quedan fuera
 
 ### Diapositiva 6 *
 
-[55 s. Énfasis medio]
+[1 min 5 s. Énfasis medio]
 
 Definido el problema, se explica cómo se abordó. Se trató de una investigación aplicada, de carácter cuantitativo, organizada con una adaptación de CRISP-DM y una estrategia incremental y modular. La diapositiva lo resume de izquierda a derecha: las fuentes y los sensores son insumos, los mecanismos de inteligencia artificial son la contribución central, y la alerta trazable es el apoyo a la decisión. La modularidad permitió activar o desactivar componentes y atribuir las diferencias observadas a mecanismos concretos.
 
@@ -93,7 +93,7 @@ Para sostener la segunda, la unidad de evidencia fue una ejecución reconstruibl
 
 ### Diapositiva 7 *
 
-[55 s. Énfasis medio]
+[1 min 5 s. Énfasis medio]
 
 El problema se formuló como una tarea de clasificación binaria sobre series temporales. En el esquema de la diapositiva, en un día determinado, denominado t, solo se cuenta con información hasta esa fecha, y lo posterior a t no se usa. Lo que se estima es la probabilidad de que, 3 (tres) días después, la humedad del suelo esté por debajo del percentil 20 (veinte) calculado con los datos de entrenamiento.
 
@@ -103,7 +103,7 @@ Se trabajó con dos localizaciones de la provincia de Buenos Aires. En Melchor R
 
 ### Diapositiva 8 *
 
-[50 s. Énfasis alto]
+[1 min. Énfasis alto]
 
 Antes de modelar, hubo que preparar los datos con una prioridad: evitar que el modelo vea el futuro sin querer, es decir, la fuga de información.
 
@@ -113,7 +113,7 @@ Tercero, los controles contra la fuga: las entradas faltantes se completan solo 
 
 ### Diapositiva 9 *
 
-[55 s. Énfasis medio]
+[1 min. Énfasis medio]
 
 Esta diapositiva se lee como un motor, una decisión y un juez. El motor son los modelos: regresión logística, Random Forest e Hist Gradient Boosting, y un ensamble Soft Voting que los combina. En Melchor Romero se utilizó Random Forest como predictor común a todas las configuraciones, para atribuir las diferencias a los mecanismos y no al modelo. Esas configuraciones figuran al pie: la base, con sintéticos, con anomalías, ambos, escasez distribuida o reciente, y ruido.
 
@@ -123,7 +123,7 @@ El juez es la métrica. Se eligió como principal el coeficiente de correlación
 
 ### Diapositiva 10 *
 
-[1 min 5 s. Énfasis bajo]
+[1 min 15 s. Énfasis bajo]
 
 Con esta diapositiva comienza el diseño y la implementación. La diapositiva no lleva esquema: la arquitectura se describe de palabra y se verá funcionando en el video de demostración, más adelante.
 
@@ -135,7 +135,7 @@ En el video se verá la interfaz con recorridos históricos por sitio y un labor
 
 ### Diapositiva 11
 
-[40 s. Énfasis bajo]
+[50 s. Énfasis bajo]
 
 Una pregunta guía esta diapositiva: si el modelo se actualiza, ¿cómo se sabe con qué versión se emitió cada alerta y con qué datos se actualizó? Para responderla, MLflow registra los modelos y sus versiones, PostgreSQL la información descriptiva, MinIO los archivos de los modelos, y las series de observaciones se conservan en archivos Parquet.
 
@@ -145,7 +145,7 @@ Ahora bien, poder reconstruir una actualización no significa que haya mejorado 
 
 ### Diapositiva 12 *
 
-[35 s. Énfasis bajo]
+[40 s. Énfasis bajo]
 
 Esta diapositiva muestra qué ocurre cuando se pide un pronóstico. Antes de ejecutar el modelo, se verifica que exista suficiente información histórica y que las entradas respeten el contrato de uso del predictor. Si se cumplen ambas condiciones, se emite una alerta trazable. Si no, se bloquea la inferencia y se informa la causa.
 
@@ -153,7 +153,7 @@ La diapositiva lo resume en su última frase: una alerta negativa es una clasifi
 
 ### Diapositiva 13
 
-[40 s. Énfasis bajo]
+[45 s. Énfasis bajo]
 
 Para mostrar el comportamiento de la arquitectura sin sensores en vivo, se desarrolló una reproducción histórica con un reloj simulado. Antes de la fecha de emisión, la predicción no está disponible. Desde esa fecha se muestra la predicción registrada. Y recién cuando el reloj llega a la fecha objetivo, se revela lo que realmente ocurrió, si existe.
 
@@ -161,7 +161,7 @@ Así se reproduce una característica del problema: al predecir, todavía no se 
 
 ### Diapositiva 14 *
 
-[45 s. Énfasis medio]
+[55 s. Énfasis medio]
 
 Esta diapositiva muestra cómo se guarda la retroalimentación humana, en dos circuitos que conviene no mezclar.
 
@@ -171,7 +171,7 @@ El segundo es la aplicación base, donde ocurre la recalibración. Cuando una al
 
 ### Diapositiva 15 *
 
-[55 s. Énfasis medio]
+[1 min 5 s. Énfasis medio]
 
 El último componente es el ensamble de tres modelos. Cada uno genera una probabilidad, que pasa por su calibrador, y las tres se promedian con peso de un tercio cada una. Si el promedio es mayor o igual que 0,5 (cero coma cinco), se emite la alerta. Si falta un componente, ese horizonte se informa como no disponible.
 
@@ -181,7 +181,7 @@ Para Pergamino se prepararon 9 (nueve) modelos y 9 (nueve) calibradores, que cub
 
 ### Diapositiva 16 *
 
-[1 min 5 s. Énfasis alto]
+[1 min 15 s. Énfasis alto]
 
 Hasta acá se describió qué se construyó. Ahora se evalúa si funciona mejor, que es la parte central del trabajo. La evaluación se organizó en cuatro estudios, cada uno con una pregunta. En Melchor Romero, qué efecto tienen los datos sintéticos, las anomalías, la escasez y el ruido. En Pergamino, cómo se comportan los modelos en períodos posteriores a los de entrenamiento. Tercero, si combinar modelos y ampliar el horizonte de 1 (uno) a 3 (tres) días ayuda. Y cuarto, qué efecto tienen las correcciones humanas y cómo se conservan de forma trazable.
 
@@ -191,7 +191,7 @@ En cada estudio se distingue entre evidencia, que es lo que se sostiene con los 
 
 ### Diapositiva 17 *
 
-[1 min 5 s. Énfasis alto]
+[1 min 15 s. Énfasis alto]
 
 Primer estudio, Melchor Romero: ¿los datos sintéticos y las anomalías mejoran la predicción? Se evaluaron 8 (ocho) configuraciones con 5 (cinco) semillas, sobre 67 (sesenta y siete) casos comunes de 2024. En el gráfico, que muestra los valores medios de MCC de 6 (seis) configuraciones, estos mecanismos no produjeron mejoras uniformes: la base obtuvo un MCC de −0,0135 (menos cero coma cero ciento treinta y cinco) y al combinar sintéticos y anomalías el valor fue −0,0706 (menos cero coma cero setecientos seis), por debajo de la base.
 
@@ -201,7 +201,7 @@ Esto es una pista, no una conclusión: corresponde a una sola localidad y un sol
 
 ### Diapositiva 18 *
 
-[1 min 25 s. Énfasis alto]
+[1 min 45 s. Énfasis alto]
 
 Segundo estudio, Pergamino: ¿cómo se comportan los modelos en períodos que no vieron? Hubo dos cortes. Con datos hasta 2022 se evaluó 2023, y con datos hasta 2023 se evaluaron 2024 y 2025.
 
@@ -213,7 +213,7 @@ Además, el modelo identificó 114 (ciento catorce) de los 128 (ciento veintioch
 
 ### Diapositiva 19 *
 
-[1 min 5 s. Énfasis alto]
+[1 min 20 s. Énfasis alto]
 
 Tercer estudio: el ensamble y el horizonte, evaluado en Pergamino sobre 2023. La expectativa era una mayor robustez, pero los resultados no mostraron una superioridad sistemática: el ensamble no alcanzó el mayor MCC en ningún horizonte, y los intervalos de la diferencia con la persistencia incluyeron el cero, de modo que su ventaja puede deberse al azar.
 
@@ -223,7 +223,7 @@ Un segundo punto es cómo leer las salidas del ensamble. A 3 (tres) días, otras
 
 ### Diapositiva 20
 
-[1 min. Énfasis medio]
+[1 min 10 s. Énfasis medio]
 
 Cuarto estudio: la retroalimentación humana. ¿Mejora el modelo si se usan correcciones para reajustarlo? Se compararon tres condiciones: sin información adicional, reajustado con datos nuevos pero sin correcciones, y reajustado con las mismas correcciones, con un 10 % (diez por ciento) de etiquetas corrompidas de forma controlada. Se evaluaron 362 (trescientos sesenta y dos) casos de Pergamino de 2022. De las 5 (cinco) semillas, tres dieron diferencias positivas y dos negativas: no hubo una mejora uniforme.
 
@@ -231,7 +231,7 @@ También se hizo una prueba con una persona. Un operador revisó 20 (veinte) reg
 
 ### Diapositiva 21 *
 
-[1 min 5 s. Énfasis alto]
+[1 min 15 s. Énfasis alto]
 
 Con los cuatro estudios completos, se retoma la hipótesis: ¿la integración de los cuatro componentes mejoró la detección temprana? La respuesta directa es que la evidencia no respaldó la hipótesis en su formulación general.
 
@@ -241,9 +241,9 @@ Las limitaciones son importantes: fuentes satelitales y de reanálisis en lugar 
 
 ### Diapositiva 22 *
 
-[3 min 30 s, video narrado en vivo]
+[3 min, video narrado en vivo]
 
-[VIDEO DE DEMOSTRACIÓN, tres minutos y medio, narrado en vivo sobre las imágenes.] Antes de pasar a las conclusiones, se preparó un breve video para mostrar que la arquitectura funciona, algo que es independiente de si mejora o no la predicción. La interfaz organiza la demostración en recorridos históricos por sitio y un laboratorio de sensores simulados. Los modelos se aplicaron a los datos históricos y sus resultados se almacenaron antes de iniciar la navegación: al seleccionar una fecha, el servicio recupera las predicciones correspondientes sin ejecutar nuevamente los modelos.
+[VIDEO DE DEMOSTRACIÓN, tres minutos, narrado en vivo sobre las imágenes.] Antes de pasar a las conclusiones, se preparó un breve video para mostrar que la arquitectura funciona, algo que es independiente de si mejora o no la predicción. La interfaz organiza la demostración en recorridos históricos por sitio y un laboratorio de sensores simulados. Los modelos se aplicaron a los datos históricos y sus resultados se almacenaron antes de iniciar la navegación: al seleccionar una fecha, el servicio recupera las predicciones correspondientes sin ejecutar nuevamente los modelos.
 
 En el recorrido de Pergamino se selecciona una fecha de emisión y se consultan las predicciones del ensamble a uno, dos y tres días, con la decisión conjunta, las salidas individuales y el grado de acuerdo. Se avanza el reloj simulado: la predicción permanece fija y la observación posterior se habilita al alcanzar la fecha objetivo. Se registra una revisión, que queda separada y vinculada con la predicción original y no modifica los modelos ni los calibradores del ensamble. El recorrido de Melchor Romero utiliza el mismo conjunto consolidado de observaciones que la evaluación histórica, con predicciones preparadas para una demostración diferente.
 
@@ -255,7 +255,7 @@ Con esto concluye la demostración y se pasa a las conclusiones.
 
 ### Diapositiva 23 *
 
-[55 s. Énfasis alto]
+[1 min 5 s. Énfasis alto]
 
 Para cerrar, se destacan tres mensajes.
 
@@ -269,7 +269,7 @@ Estas conclusiones valen para los datos y períodos estudiados. El trabajo permi
 
 ### Diapositiva 24
 
-[50 s. Énfasis medio]
+[55 s. Énfasis medio]
 
 Este trabajo constituye el punto de partida de una línea de investigación que se espera continuar profundizando. En particular, interesa seguir estudiando arquitecturas de inteligencia artificial que puedan adaptarse a escenarios donde la información es limitada, cambia con el tiempo y requiere participación humana.
 
