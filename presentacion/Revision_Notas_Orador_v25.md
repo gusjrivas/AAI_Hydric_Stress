@@ -13,6 +13,7 @@ Las notas v24 se contrastaron diapositiva por diapositiva con el texto de la pre
 | 6 | La diapositiva muestra tres bloques (insumos, contribución central, apoyo a la decisión) y «modular». La nota no los menciona. | Se describen los tres bloques de izquierda a derecha y la modularidad (memoria, sección 2.1). |
 | 8 | Falta la imputación causal (solo entradas, hacia adelante) que sí figura en la diapositiva. | Se incorpora, y se ordena la nota como la diapositiva. |
 | 9 | Falta Random Forest como predictor común y la lista de configuraciones del pie. | Se incorporan, con la razón (memoria, sección 2.4). |
+| 10 | La diapositiva no tiene esquema, solo título (la arquitectura no se ve), pero la nota decía «que se ven de izquierda a derecha». | Se aclara que la arquitectura se describe de palabra y se anticipa brevemente lo que mostrará el video de demostración. |
 | 12 | La frase de cierre de la diapositiva no se dice textualmente. | Se incorpora. |
 | 14 | Falta el mensaje final de la diapositiva: las revisiones históricas no alimentan la recalibración. | Se incorpora. |
 | 15 | El ejemplo del ensamble (0,6, 0,6 y 0,1) no está en la memoria. | Se reemplaza por el de la Tabla 3.5 de la memoria (0,51, 0,51 y 0,01, promedio 0,3433). |
@@ -23,7 +24,7 @@ Las notas v24 se contrastaron diapositiva por diapositiva con el texto de la pre
 | Varias | Los horizontes se decían «tres días» sin dígitos, contra la convención dígito más letras. | Se corrigen en las diapositivas 5, 7, 15, 16, 18 y 19. |
 | Varias | Se alternaban «cuatro mecanismos», «cuatro líneas» y «cuatro componentes». | Se usa «cuatro componentes» (como las diapositivas 3 y 4) y «mecanismos de robustez» solo para sintéticos y anomalías. |
 
-Limitación de esta revisión: no se pudieron ver las imágenes de las diapositivas (el servidor de miniaturas no está permitido). Se contrastó con todo el texto, y las diapositivas 10 y 22 (video) no tienen texto propio, así que sus notas se mantuvieron.
+Limitación de esta revisión: no se pudieron ver las imágenes de las diapositivas (el servidor de miniaturas no está permitido). Se contrastó con todo el texto, y la diapositiva 22 (video) no tiene texto propio, así que su nota se mantuvo salvo el ajuste de voz.
 
 ## Notas propuestas (v25)
 
@@ -120,15 +121,17 @@ La decisión es el umbral de 0,5 (cero coma cinco): por debajo no hay alerta, y 
 
 El juez es la métrica. Se eligió como principal el coeficiente de correlación de Matthews, o MCC, porque considera los cuatro componentes de la matriz de confusión, acompañado de precisión, exhaustividad, F1, ROC y AP. Y como referencia se utilizó la persistencia, que supone que la condición observada hoy se mantendrá en el horizonte futuro.
 
-### Diapositiva 10
+### Diapositiva 10 *
 
-[50 s. Énfasis bajo]
+[1 min 5 s. Énfasis bajo]
 
-Con esta diapositiva comienza el diseño y la implementación. La arquitectura tiene tres partes, que se ven de izquierda a derecha.
+Con esta diapositiva comienza el diseño y la implementación. La diapositiva no lleva esquema: la arquitectura se describe de palabra y se verá funcionando en el video de demostración, más adelante.
 
-La primera es la interfaz web, hecha con React y TypeScript, donde se consultan las observaciones y se revisan las alertas. La segunda es el servicio de aplicación, con FastAPI, que reúne en una misma aplicación los módulos de ingesta, calidad, predicción y retroalimentación humana. La tercera es el almacenamiento: las observaciones y las revisiones se guardan en archivos locales, y MLflow lleva el registro de modelos, con PostgreSQL para la información descriptiva y MinIO para los archivos.
+Tiene tres partes. La primera es la interfaz web, hecha con React y TypeScript, donde se consultan las observaciones y se revisan las alertas. La segunda es el servicio de aplicación, con FastAPI, que reúne en una misma aplicación los módulos de ingesta, calidad, predicción y retroalimentación humana. La tercera es el almacenamiento: las observaciones y las revisiones se guardan en archivos locales, y MLflow lleva el registro de modelos, con PostgreSQL para la información descriptiva y MinIO para los archivos.
 
 Todo corre con Docker Compose, en un entorno pensado para una demostración local y no para producción. Con este diseño, los componentes se mantienen desacoplados: puede modificarse un predictor o evaluarse un mecanismo de datos sintéticos sin reconstruir el resto.
+
+En el video se verá la interfaz con recorridos históricos por sitio y un laboratorio de sensores simulados. Al elegir una fecha, el servicio recupera predicciones ya almacenadas, sin ejecutar nuevamente los modelos.
 
 ### Diapositiva 11
 
@@ -168,7 +171,7 @@ El segundo es la aplicación base, donde ocurre la recalibración. Cuando una al
 
 ### Diapositiva 15 *
 
-[1 min. Énfasis medio]
+[55 s. Énfasis medio]
 
 El último componente es el ensamble de tres modelos. Cada uno genera una probabilidad, que pasa por su calibrador, y las tres se promedian con peso de un tercio cada una. Si el promedio es mayor o igual que 0,5 (cero coma cinco), se emite la alerta. Si falta un componente, ese horizonte se informa como no disponible.
 
@@ -198,7 +201,7 @@ Esto es una pista, no una conclusión: corresponde a una sola localidad y un sol
 
 ### Diapositiva 18 *
 
-[1 min 30 s. Énfasis alto]
+[1 min 25 s. Énfasis alto]
 
 Segundo estudio, Pergamino: ¿cómo se comportan los modelos en períodos que no vieron? Hubo dos cortes. Con datos hasta 2022 se evaluó 2023, y con datos hasta 2023 se evaluaron 2024 y 2025.
 
@@ -210,7 +213,7 @@ Además, el modelo identificó 114 (ciento catorce) de los 128 (ciento veintioch
 
 ### Diapositiva 19 *
 
-[1 min 10 s. Énfasis alto]
+[1 min 5 s. Énfasis alto]
 
 Tercer estudio: el ensamble y el horizonte, evaluado en Pergamino sobre 2023. La expectativa era una mayor robustez, pero los resultados no mostraron una superioridad sistemática: el ensamble no alcanzó el mayor MCC en ningún horizonte, y los intervalos de la diferencia con la persistencia incluyeron el cero, de modo que su ventaja puede deberse al azar.
 
