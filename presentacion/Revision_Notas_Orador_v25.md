@@ -28,12 +28,22 @@ Limitación de esta revisión: no se pudieron ver las imágenes de las diapositi
 
 ## Notas propuestas (v25)
 
-**Tiempos:** 25 min hablados (24 diapositivas, unos 146 palabras por minuto) más 3 min de video narrado en vivo (diapositiva 22), 28 min en total. Cumple el rango pedido (mínimo 27 min, máximo 30 min), con 2 min de margen hacia arriba por si se habla más lento. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
+**Tiempos:** 26 min hablados (sin el video, unas 3.700 palabras a 142 palabras por minuto) más 3 min de video narrado en vivo (diapositiva 22), 29 min en total. Las condiciones son al menos 25 min hablados sin el video y entre 27 y 30 min en total.
+
+| Ritmo real al hablar | Hablado sin video | Total con video |
+|---|---|---|
+| 150 palabras por minuto | 24,7 min (queda corto) | 27,7 min |
+| 145 palabras por minuto | 25,5 min | 28,5 min |
+| 142 palabras por minuto (referencia) | 26,0 min | 29,0 min |
+| 140 palabras por minuto | 26,4 min | 29,4 min |
+| 135 palabras por minuto | 27,4 min | 30,4 min (se pasa) |
+
+El texto cumple ambas condiciones si el ritmo real queda entre 137 y 148 palabras por minuto. Conviene cronometrar un ensayo completo para confirmar el ritmo propio. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
 
 
 ### Diapositiva 1 *
 
-[50 s. Énfasis alto]
+[55 s. Énfasis alto]
 
 Buenos días. Antes de comenzar, se agradece a los integrantes del jurado por su tiempo, al director, Camilo Argoty, por su acompañamiento durante el desarrollo de este trabajo y a todos los presentes.
 
@@ -63,7 +73,7 @@ Y en el corpus relevado, no se identificó un antecedente que integrara los cuat
 
 ### Diapositiva 4 *
 
-[55 s. Énfasis alto]
+[1 min. Énfasis alto]
 
 Al analizar en conjunto los antecedentes, se observó que los cuatro componentes habían sido estudiados por separado o en combinaciones parciales. No se identificó un enfoque que los integrara para abordar conjuntamente el problema planteado. Esa es la vacancia.
 
@@ -73,7 +83,7 @@ La pregunta que orientó el trabajo fue si integrar los cuatro componentes realm
 
 ### Diapositiva 5 *
 
-[40 s. Énfasis alto]
+[45 s. Énfasis alto]
 
 Sobre la base de esa hipótesis se definió el objetivo general: diseñar, implementar y evaluar una arquitectura de inteligencia artificial que permita anticipar condiciones de baja humedad del suelo, como apoyo a la toma de decisiones.
 
@@ -83,7 +93,7 @@ El alcance es un prototipo funcional evaluado con series públicas. Quedan fuera
 
 ### Diapositiva 6 *
 
-[1 min 5 s. Énfasis medio]
+[1 min 10 s. Énfasis medio]
 
 Definido el problema, se explica cómo se abordó. Se trató de una investigación aplicada, de carácter cuantitativo, organizada con una adaptación de CRISP-DM y una estrategia incremental y modular. La diapositiva lo resume de izquierda a derecha: las fuentes y los sensores son insumos, los mecanismos de inteligencia artificial son la contribución central, y la alerta trazable es el apoyo a la decisión. La modularidad permitió activar o desactivar componentes y atribuir las diferencias observadas a mecanismos concretos.
 
@@ -113,7 +123,7 @@ Tercero, los controles contra la fuga: las entradas faltantes se completan solo 
 
 ### Diapositiva 9 *
 
-[1 min. Énfasis medio]
+[1 min 5 s. Énfasis medio]
 
 Esta diapositiva se lee como un motor, una decisión y un juez. El motor son los modelos: regresión logística, Random Forest e Hist Gradient Boosting, y un ensamble Soft Voting que los combina. En Melchor Romero se utilizó Random Forest como predictor común a todas las configuraciones, para atribuir las diferencias a los mecanismos y no al modelo. Esas configuraciones figuran al pie: la base, con sintéticos, con anomalías, ambos, escasez distribuida o reciente, y ruido.
 
@@ -123,7 +133,7 @@ El juez es la métrica. Se eligió como principal el coeficiente de correlación
 
 ### Diapositiva 10 *
 
-[1 min 15 s. Énfasis bajo]
+[1 min 20 s. Énfasis bajo]
 
 Con esta diapositiva comienza el diseño y la implementación. La diapositiva no lleva esquema: la arquitectura se describe de palabra y se verá funcionando en el video de demostración, más adelante.
 
@@ -171,7 +181,7 @@ El segundo es la aplicación base, donde ocurre la recalibración. Cuando una al
 
 ### Diapositiva 15 *
 
-[1 min 5 s. Énfasis medio]
+[1 min 10 s. Énfasis medio]
 
 El último componente es el ensamble de tres modelos. Cada uno genera una probabilidad, que pasa por su calibrador, y las tres se promedian con peso de un tercio cada una. Si el promedio es mayor o igual que 0,5 (cero coma cinco), se emite la alerta. Si falta un componente, ese horizonte se informa como no disponible.
 
@@ -191,9 +201,9 @@ En cada estudio se distingue entre evidencia, que es lo que se sostiene con los 
 
 ### Diapositiva 17 *
 
-[1 min 15 s. Énfasis alto]
+[1 min 20 s. Énfasis alto]
 
-Primer estudio, Melchor Romero: ¿los datos sintéticos y las anomalías mejoran la predicción? Se evaluaron 8 (ocho) configuraciones con 5 (cinco) semillas, sobre 67 (sesenta y siete) casos comunes de 2024. En el gráfico, que muestra los valores medios de MCC de 6 (seis) configuraciones, estos mecanismos no produjeron mejoras uniformes: la base obtuvo un MCC de −0,0135 (menos cero coma cero ciento treinta y cinco) y al combinar sintéticos y anomalías el valor fue −0,0706 (menos cero coma cero setecientos seis), por debajo de la base.
+Primer estudio, Melchor Romero: ¿los datos sintéticos y las anomalías mejoran la predicción? Se evaluaron 8 (ocho) configuraciones con 5 (cinco) semillas, sobre 67 (sesenta y siete) casos comunes de 2024, de los cuales 39 (treinta y nueve) fueron positivos. En el gráfico, que muestra los valores medios de MCC de 6 (seis) configuraciones, estos mecanismos no produjeron mejoras uniformes: la base obtuvo un MCC de −0,0135 (menos cero coma cero ciento treinta y cinco) y al combinar sintéticos y anomalías el valor fue −0,0706 (menos cero coma cero setecientos seis), por debajo de la base.
 
 Hubo un resultado que llamó la atención. Con selecciones de igual tamaño, pero distribuidas de manera distinta en el tiempo, la escasez reciente alcanzó un MCC de 0,142 (cero coma ciento cuarenta y dos), y la escasez distribuida, un valor negativo de 0,038 (cero coma cero treinta y ocho).
 
@@ -201,13 +211,13 @@ Esto es una pista, no una conclusión: corresponde a una sola localidad y un sol
 
 ### Diapositiva 18 *
 
-[1 min 45 s. Énfasis alto]
+[2 min. Énfasis alto]
 
 Segundo estudio, Pergamino: ¿cómo se comportan los modelos en períodos que no vieron? Hubo dos cortes. Con datos hasta 2022 se evaluó 2023, y con datos hasta 2023 se evaluaron 2024 y 2025.
 
 Antes de ver los números, una aclaración sobre los intervalos. Indican cuánto podría variar una diferencia si el cálculo se repitiera con otros bloques de días, como una balanza con margen de error. Si incluyen el cero, la ventaja puede deberse al azar. Si no lo incluyen, se mantuvo en la gran mayoría de las repeticiones, aunque eso no demuestra utilidad práctica.
 
-En 2024 y 2025, a 3 (tres) días, sobre 728 (setecientos veintiocho) casos, la regresión logística alcanzó un MCC de 0,66 (cero coma sesenta y seis), frente a 0,57 (cero coma cincuenta y siete) de la persistencia, y el intervalo de la diferencia no incluyó el cero. En 2023, en cambio, sí lo incluyó. Por eso el resultado no debe generalizarse a cualquier período.
+En 2024 y 2025, a 3 (tres) días, sobre 728 (setecientos veintiocho) casos, la regresión logística alcanzó un MCC de 0,66 (cero coma sesenta y seis), frente a 0,57 (cero coma cincuenta y siete) de la persistencia, con una diferencia de MCC de 0,0913 (cero coma cero novecientos trece) y un intervalo de 0,0227 a 0,1784, que no incluyó el cero. En 2023, sobre 362 (trescientos sesenta y dos) casos, con 96 (noventa y seis) positivos, la diferencia fue de 0,0866 (cero coma cero ochocientos sesenta y seis) y su intervalo, de −0,0146 a 0,2092, sí incluyó el cero. Por eso el resultado no debe generalizarse a cualquier período.
 
 Además, el modelo identificó 114 (ciento catorce) de los 128 (ciento veintiocho) casos positivos, frente a 83 (ochenta y tres) de la persistencia, pero con 75 (setenta y cinco) falsas alertas frente a 45 (cuarenta y cinco). No se evaluó qué es más costoso, una alerta innecesaria o un riesgo no detectado, por lo que esta mejora no puede trasladarse a decisiones de riego. Todo esto es retrospectivo y exploratorio, y cabe aclarar que algunos controles metodológicos se formalizaron después de ejecutar los experimentos.
 
@@ -269,7 +279,7 @@ Estas conclusiones valen para los datos y períodos estudiados. El trabajo permi
 
 ### Diapositiva 24
 
-[55 s. Énfasis medio]
+[1 min. Énfasis medio]
 
 Este trabajo constituye el punto de partida de una línea de investigación que se espera continuar profundizando. En particular, interesa seguir estudiando arquitecturas de inteligencia artificial que puedan adaptarse a escenarios donde la información es limitada, cambia con el tiempo y requiere participación humana.
 
