@@ -7,7 +7,7 @@ Las notas v24 se contrastaron diapositiva por diapositiva con el texto de la pre
 | Diap. | Problema | Corrección propuesta |
 |---|---|---|
 | 1 | La nota adelanta «los cuatro mecanismos» y la respuesta central, pero la diapositiva solo muestra el título y todavía nadie sabe cuáles son. | Se quita el adelanto. Se anticipan los dos ejes del título y se pasa al problema. |
-| 3 | La diapositiva muestra los cuatro componentes y dos frases (ninguna familia de algoritmos es solución general, ningún antecedente integró los cuatro). La nota no dice ninguna de las dos y habla de «líneas de investigación». | Se nombran los cuatro componentes en el orden de la diapositiva, se incorpora la frase de las familias (memoria, sección 1.2) y la del corpus relevado. |
+| 3 | La diapositiva muestra los cuatro componentes y dos frases (ninguna familia de algoritmos es solución general, ningún antecedente integró los cuatro). La nota no dice ninguna de las dos y habla de «líneas de investigación». | Se nombran los cuatro componentes en el orden de la diapositiva, se incorpora la frase de las familias (memoria, sección 1.2) y la del corpus relevado. Se quitan DeepQC y HILAD, que no figuran en la diapositiva. |
 | 4 | La respuesta central se adelantaba antes de mostrar los componentes. | Se adelanta aquí, con los cuatro componentes y la hipótesis ya en pantalla, con la fórmula de la memoria: la evidencia no respaldó la hipótesis en su formulación general. |
 | 5 | La nota cierra con «los aportes son tres», que no figuran en la diapositiva y que la memoria no enumera como tres. | Se elimina. La nota sigue lo que se ve: objetivo general, objetivos específicos, fuera de alcance. |
 | 6 | La diapositiva muestra tres bloques (insumos, contribución central, apoyo a la decisión) y «modular». La nota no los menciona. | Se describen los tres bloques de izquierda a derecha y la modularidad (memoria, sección 2.1). |
@@ -28,17 +28,17 @@ Limitación de esta revisión: no se pudieron ver las imágenes de las diapositi
 
 ## Notas propuestas (v25)
 
-**Tiempos:** 26 min hablados (sin el video, unas 3.700 palabras a 142 palabras por minuto) más 3 min de video narrado en vivo (diapositiva 22), 29 min en total. Las condiciones son al menos 25 min hablados sin el video y entre 27 y 30 min en total.
+**Tiempos:** 26 min hablados (sin el video, unas 3.679 palabras a 142 palabras por minuto) más 3 min de video narrado en vivo (diapositiva 22), 29 min en total. Las condiciones son al menos 25 min hablados sin el video y entre 27 y 30 min en total.
 
 | Ritmo real al hablar | Hablado sin video | Total con video |
 |---|---|---|
-| 150 palabras por minuto | 24,7 min (queda corto) | 27,7 min |
-| 145 palabras por minuto | 25,5 min | 28,5 min |
-| 142 palabras por minuto (referencia) | 26,0 min | 29,0 min |
-| 140 palabras por minuto | 26,4 min | 29,4 min |
-| 135 palabras por minuto | 27,4 min | 30,4 min (se pasa) |
+| 150 palabras por minuto | 24,5 min (queda corto) | 27,5 min |
+| 145 palabras por minuto | 25,4 min | 28,4 min |
+| 142 palabras por minuto (referencia) | 25,9 min | 28,9 min |
+| 140 palabras por minuto | 26,3 min | 29,3 min |
+| 135 palabras por minuto | 27,3 min | 30,3 min (se pasa) |
 
-El texto cumple ambas condiciones si el ritmo real queda entre 137 y 148 palabras por minuto. Conviene cronometrar un ensayo completo para confirmar el ritmo propio. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
+El texto cumple ambas condiciones si el ritmo real queda entre 136 y 147 palabras por minuto. Conviene cronometrar un ensayo completo para confirmar el ritmo propio. Las diapositivas marcadas con asterisco cambiaron respecto de v24.
 
 
 ### Diapositiva 1 *
@@ -63,13 +63,13 @@ Pero apareció un segundo problema, más interesante para la inteligencia artifi
 
 ### Diapositiva 3 *
 
-[1 min 10 s. Énfasis bajo]
+[1 min. Énfasis bajo]
 
 Con esa inquietud se revisó el estado del arte, que se organizó en cuatro componentes, los que muestra la diapositiva: el modelado predictivo, la detección de anomalías, los datos sintéticos y la retroalimentación humana. El modelado predictivo permite anticipar condiciones futuras a partir de información histórica. La detección de anomalías y los datos sintéticos son posibles respuestas a los problemas de calidad y de disponibilidad de los datos. Y la retroalimentación humana incorpora conocimiento adicional al proceso predictivo.
 
-Los antecedentes muestran que la técnica adecuada depende del número de observaciones, de la estructura temporal, de la calidad de las etiquetas y de lo que se desea predecir. Por eso, ninguna familia de algoritmos es una solución general. Por ejemplo, DeepQC automatiza el control de calidad de series de humedad del suelo, y HILAD propone un ciclo entre persona y modelo para detectar anomalías, aunque su dominio no es la agricultura.
+Los antecedentes muestran que la técnica adecuada depende del número de observaciones, de la estructura temporal, de la calidad de las etiquetas y de lo que se desea predecir. Por eso, ninguna familia de algoritmos es una solución general.
 
-Y en el corpus relevado, no se identificó un antecedente que integrara los cuatro componentes.
+Cada uno de estos componentes cuenta con antecedentes propios. Pero en el corpus relevado, no se identificó un antecedente que integrara los cuatro componentes.
 
 ### Diapositiva 4 *
 
@@ -103,7 +103,7 @@ Para sostener la segunda, la unidad de evidencia fue una ejecución reconstruibl
 
 ### Diapositiva 7 *
 
-[1 min 5 s. Énfasis medio]
+[1 min 10 s. Énfasis medio]
 
 El problema se formuló como una tarea de clasificación binaria sobre series temporales. En el esquema de la diapositiva, en un día determinado, denominado t, solo se cuenta con información hasta esa fecha, y lo posterior a t no se usa. Lo que se estima es la probabilidad de que, 3 (tres) días después, la humedad del suelo esté por debajo del percentil 20 (veinte) calculado con los datos de entrenamiento.
 
@@ -211,7 +211,7 @@ Esto es una pista, no una conclusión: corresponde a una sola localidad y un sol
 
 ### Diapositiva 18 *
 
-[2 min. Énfasis alto]
+[1 min 55 s. Énfasis alto]
 
 Segundo estudio, Pergamino: ¿cómo se comportan los modelos en períodos que no vieron? Hubo dos cortes. Con datos hasta 2022 se evaluó 2023, y con datos hasta 2023 se evaluaron 2024 y 2025.
 
@@ -241,7 +241,7 @@ También se hizo una prueba con una persona. Un operador revisó 20 (veinte) reg
 
 ### Diapositiva 21 *
 
-[1 min 15 s. Énfasis alto]
+[1 min 20 s. Énfasis alto]
 
 Con los cuatro estudios completos, se retoma la hipótesis: ¿la integración de los cuatro componentes mejoró la detección temprana? La respuesta directa es que la evidencia no respaldó la hipótesis en su formulación general.
 
@@ -265,7 +265,7 @@ Con esto concluye la demostración y se pasa a las conclusiones.
 
 ### Diapositiva 23 *
 
-[1 min 5 s. Énfasis alto]
+[1 min 10 s. Énfasis alto]
 
 Para cerrar, se destacan tres mensajes.
 
