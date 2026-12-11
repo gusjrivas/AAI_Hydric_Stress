@@ -3,7 +3,7 @@
 Trabajo Final, Maestría en Inteligencia Artificial (FIUBA). Texto idéntico a las notas cargadas en la presentación. Contenido de las diapositivas sin modificar.
 
 - Voz impersonal; primera persona solo en agradecimientos y cierre.
-- Extensión: unas 3.500 palabras habladas. Los encabezados suman 28:04 con el video (4:00). A 150 palabras por minuto son unos 23:20 hablados y 27:20 en total. A 140 son unos 25:00 hablados y 29:00 en total. Con ritmo más lento se pasa del máximo de 30:00.
+- Extensión: 3.548 palabras habladas. Los encabezados suman 28:04 con el video (4:00). A 150 palabras por minuto son unos 23:40 hablados y 27:40 en total. A 140 son unos 25:20 hablados y 29:20 en total. Con ritmo más lento se pasa del máximo de 30:00.
 - Cambios sobre v42: diapositiva 18 abreviada y alineada con lo que muestra la diapositiva. Cambios sobre v41: diapositiva 9 explica precisión, exhaustividad, F1, ROC y AP; las diapositivas 5 y 6 reflejan ediciones hechas directamente en Google Slides.
 - Máximo absoluto de 30:00; mínimo de 27:00 en total.
 - Cuando la diapositiva ya muestra una frase escrita, no se la anuncia por su ubicación. La referencia de lugar se reserva para recuadros, gráficos y esquemas.
