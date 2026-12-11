@@ -1,6 +1,6 @@
 # Guion de defensa v28 (voz impersonal, 25 min hablados + 4 min de video)
 
-**3.312 palabras habladas.** Exposición: 25:00 sin el video. Con el video (4:00): 29:00 en total. El tiempo por diapositiva es el que corresponde a su cantidad de palabras. a un ritmo de unas 132 palabras por minuto.
+**3.312 palabras habladas.** Exposición: 25:00 sin el video. Con el video (4:00): 29:00 en total. El tiempo por diapositiva es el que corresponde a su cantidad de palabras, a un ritmo de unas 132 palabras por minuto.
 
 Cómo usarlo: no hace falta memorizarlo palabra por palabra. Lo importante es la idea de cada párrafo, los números y el orden. Los textos entre corchetes son indicaciones y no se leen.
 
