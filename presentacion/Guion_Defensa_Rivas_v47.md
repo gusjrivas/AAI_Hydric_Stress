@@ -91,7 +91,7 @@ Y aparece una segunda, menos evidente: ¿qué ocurre cuando los datos no son los
 
 **Tiempo:** 0:52 | **Acumulado:** 2:42
 
-Esta sección presenta la revisión de antecedentes relevados en la literatura para un problema como este. La revisión ordenó cuatro componentes. El modelado predictivo anticipa condiciones futuras a partir de información histórica. La detección de anomalías identifica observaciones atípicas. Los datos sintéticos buscan compensar la falta de datos. Y la retroalimentación humana incorpora el conocimiento de un operador para revisar las predicciones.
+Esta sección presenta la revisión de antecedentes relevados en la literatura para un problema como este, que se ordenó en cuatro componentes. El modelado predictivo anticipa condiciones futuras a partir de información histórica. La detección de anomalías identifica observaciones atípicas. Los datos sintéticos buscan compensar la falta de datos. Y la retroalimentación humana incorpora el conocimiento de un operador para revisar las predicciones.
 
 Además, ninguna familia de algoritmos es una solución general: la técnica adecuada depende de la cantidad de observaciones, de la estructura temporal, de la calidad de las etiquetas y de lo que se desea predecir.
 
